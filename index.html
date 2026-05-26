@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>FF.PANEL | PREMIUM + FULL ADMIN</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --bg-color: #0a0a0f; --card-bg: rgba(20, 25, 35, 0.7); --card-border: rgba(0, 240, 255, 0.2);
+            --neon-cyan: #00f0ff; --neon-purple: #bc13fe; --text-main: #ffffff; --text-muted: #a0a5b5;
+            --error: #ff2a5f; --success: #00ff66; --warning: #ffb800;
+        }
+        body { background: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
+        .hidden { display: none !important; }
+        .glass { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 20px; }
+        .btn { background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); padding: 10px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+        .btn-primary { background: var(--neon-cyan); color: #000; border: none; }
+        .btn-danger { border-color: var(--error); color: var(--error); }
+        .btn-danger:hover { background: var(--error); color: white; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; height: auto; }
+        .input-group { margin-bottom: 15px; width: 100%; }
+        .input-group input, .input-group textarea, .input-group select { width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; outline: none; }
+        /* LOADER removed instantly */
+        #loader { display: none; }
+        #toast-container { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10000; width: 90%; max-width: 380px; }
+        .toast { background: var(--card-bg); backdrop-filter: blur(12px); border-left: 4px solid var(--neon-cyan); padding: 12px 18px; border-radius: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; font-weight: 500; }
+        .navbar { position: fixed; top:0; left:0; width:100%; height: 70px; display: flex; justify-content: space-between; align-items: center; padding: 0 25px; z-index: 1000; background: rgba(10,12,18,0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-weight: 800; font-size: 22px; }
+        .logo span { color: var(--neon-cyan); }
+        .balance-badge { background: rgba(0,240,255,0.1); border: 1px solid var(--neon-cyan); border-radius: 40px; padding: 6px 16px; font-weight: 600; }
+        .dropdown { position: absolute; top: 75px; right: 20px; width: 250px; background: var(--card-bg); backdrop-filter: blur(15px); border-radius: 16px; transform: scale(0.95); opacity: 0; visibility: hidden; transition: 0.2s; z-index: 1100; }
+        .dropdown.active { transform: scale(1); opacity: 1; visibility: visible; }
+        .dropdown-item { padding: 14px 20px; cursor: pointer; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
+        .dropdown-item:hover { background: rgba(0,240,255,0.1); color: var(--neon-cyan); }
+        .page-content { padding: 95px 20px 80px; max-width: 1400px; margin: 0 auto; }
+        .page-title { font-size: 26px; font-weight: 800; margin-bottom: 25px; border-left: 4px solid var(--neon-purple); padding-left: 20px; }
+        .admin-section { background: rgba(0,0,0,0.4); border-radius: 24px; padding: 20px; margin-bottom: 30px; border: 1px solid rgba(188,19,254,0.3); }
+        .admin-card { background: rgba(255,255,255,0.03); border-radius: 16px; padding: 15px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        .badge-notify { background: var(--error); padding: 2px 8px; border-radius: 30px; font-size: 11px; margin-left: 6px; }
+        .panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .panel-card { background: linear-gradient(145deg, rgba(25,30,45,0.9), rgba(15,18,25,0.95)); border-radius: 24px; overflow: hidden; border: 1px solid rgba(0,240,255,0.15); transition: 0.25s; }
+        .panel-card:hover { transform: translateY(-5px); border-color: var(--neon-purple); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; background: #000; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); z-index: 2000; display: flex; justify-content: center; align-items: center; }
+        .modal { background: var(--card-bg); border: 1px solid var(--neon-cyan); max-width: 500px; width: 90%; padding: 25px; border-radius: 24px; max-height: 85vh; overflow-y: auto; }
+        .feature-chip { background: rgba(0,240,255,0.1); padding: 4px 12px; border-radius: 20px; font-size: 11px; color: var(--neon-cyan); display: inline-block; margin: 3px; }
+        .telegram-btn { position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px; background: linear-gradient(135deg, #0088cc, #0055aa); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 5px 15px rgba(0,136,204,0.4); cursor: pointer; z-index: 999; }
+        @media (max-width: 600px) { .navbar { padding: 0 15px; } .admin-card { flex-direction: column; align-items: stretch; } }
+    </style>
+</head>
+<body>
+<div id="loader" style="display:none;"></div>
+<div id="toast-container"></div>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div class="glass" id="login-box" style="max-width:420px; width:100%; padding:40px 30px; text-align:center;">
+        <h1>FF.<span>PANEL</span></h1>
+        <p>Admin • Premium Store</p>
+        <div class="input-group"><input id="login-email" placeholder="Email" type="email"/></div>
+        <div class="input-group"><input id="login-pass" placeholder="Password" type="password"/></div>
+        <button class="btn btn-primary" id="btn-login" style="width:100%"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <p style="margin-top:20px;">New? <span id="go-to-signup" style="color:var(--neon-cyan);cursor:pointer;">Create Account</span></p>
+        <div style="display:flex; gap:10px; margin-top:20px;"><a class="btn btn-sm" href="#" id="auth-wa-link"><i class="fab fa-whatsapp"></i> WA</a><a class="btn btn-sm" href="#" id="auth-tg-link"><i class="fab fa-telegram"></i> TG</a></div>
+    </div>
+    <div class="glass hidden" id="signup-box" style="max-width:420px; width:100%; padding:40px 30px;"><h1>JOIN <span>NOW</span></h1><div class="input-group"><input id="signup-email" placeholder="Email"/></div><div class="input-group"><input id="signup-pass" placeholder="Password (min 6)"/></div><button class="btn btn-primary" id="btn-signup" style="width:100%">Sign Up</button><p style="margin-top:15px;">Back to <span id="go-to-login" style="color:var(--neon-cyan);cursor:pointer;">Login</span></p></div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" style="display:none;">
+<nav class="navbar"><div class="logo"><span id="site-name">FF.PANEL</span></div><div class="nav-right"><div class="balance-badge"><i class="fas fa-wallet"></i> ₹<span id="nav-balance">0</span></div><button id="menu-toggle" style="background:none; border:none; color:white; font-size:24px;"><i class="fas fa-bars"></i></button></div><div class="dropdown" id="dropdown-menu"><div class="dropdown-item" onclick="navigate('home')"><i class="fas fa-home"></i> Dashboard</div><div class="dropdown-item" onclick="navigate('add-money')"><i class="fas fa-plus-circle"></i> Add Funds</div><div class="dropdown-item" onclick="navigate('history')"><i class="fas fa-key"></i> My Keys</div><div class="dropdown-item" onclick="navigate('profile')"><i class="fas fa-user"></i> Profile</div><div id="admin-menu-item" class="dropdown-item hidden" onclick="navigate('admin')"><i class="fas fa-crown"></i> Admin Panel <span id="pendingBadge" class="badge-notify hidden">0</span></div><div class="dropdown-item" id="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</div></div></nav>
+
+<!-- HOME -->
+<div class="page-content" id="page-home"><h2 class="page-title">Premium Store</h2><div id="promo-container" style="display:flex; gap:15px; overflow-x:auto; margin-bottom:30px;"></div><div class="panel-grid" id="panels-container"></div><div id="search-empty" class="hidden" style="text-align:center; padding:50px;">No panels found</div></div>
+
+<!-- ADD MONEY -->
+<div class="page-content hidden" id="page-add-money"><div class="glass" style="max-width:550px; margin:auto; padding:30px;"><h2 class="page-title" style="border-left-color:var(--neon-cyan);">Add Funds</h2><div id="qr-container" style="width:160px; height:160px; margin:auto; background:#000; border-radius:16px; display:flex; align-items:center; justify-content:center;"><i class="fas fa-qrcode fa-4x"></i></div><div class="upi-box" onclick="copyUPI()" style="background:rgba(0,240,255,0.1); padding:12px; border-radius:12px; text-align:center; margin:20px 0; cursor:pointer;"><span id="display-upi">Loading...</span> <i class="fas fa-copy"></i></div><div class="input-group"><input id="add-amount" placeholder="Amount (₹)" type="number"/></div><div class="input-group"><input id="add-utr" placeholder="UTR Number"/></div><div class="input-group"><input id="add-phone" placeholder="Phone Number"/></div><button class="btn btn-primary" id="btn-submit-payment" style="width:100%">Submit Request</button></div></div>
+
+<!-- HISTORY (MY KEYS) -->
+<div class="page-content hidden" id="page-history"><h2 class="page-title">My Purchase Keys</h2><div id="history-container"></div></div>
+
+<!-- PROFILE -->
+<div class="page-content hidden" id="page-profile"><h2 class="page-title">Profile</h2><div class="glass" style="max-width:600px; margin:auto; padding:20px;"><div style="display:flex; justify-content:space-between; padding:12px; border-bottom:1px solid rgba(255,255,255,0.1);"><span>Email</span><strong id="prof-email">-</strong></div><div style="display:flex; justify-content:space-between; padding:12px;"><span>Balance</span><strong>₹<span id="prof-bal">0</span></strong></div><div style="display:flex; justify-content:space-between; padding:12px;"><span>Total Purchases</span><strong id="prof-purchases">0</strong></div><div style="display:flex; justify-content:space-between; padding:12px;"><span>Total Spent</span><strong>₹<span id="prof-spent">0</span></strong></div><div style="display:flex; justify-content:space-between; padding:12px;"><span>Joined</span><strong id="prof-date">-</strong></div></div></div>
+
+<!-- ADMIN PANEL ENHANCED -->
+<div class="page-content hidden" id="page-admin">
+<h2 class="page-title"><i class="fas fa-crown"></i> Admin Suite</h2>
+<div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:25px;">
+    <button class="btn btn-sm" onclick="showAdminTab('users')"><i class="fas fa-users"></i> Users & Ban</button>
+    <button class="btn btn-sm" onclick="showAdminTab('payments')"><i class="fas fa-credit-card"></i> Payments <span id="pendingCountBadge" class="badge-notify hidden">0</span></button>
+    <button class="btn btn-sm" onclick="showAdminTab('panels')"><i class="fas fa-box"></i> Panels</button>
+    <button class="btn btn-sm" onclick="showAdminTab('promos')"><i class="fas fa-image"></i> Promotions</button>
+    <button class="btn btn-sm" onclick="showAdminTab('coupons')"><i class="fas fa-ticket-alt"></i> Coupons</button>
+    <button class="btn btn-sm" onclick="showAdminTab('history-all')"><i class="fas fa-history"></i> All Purchases</button>
+    <button class="btn btn-sm" onclick="showAdminTab('settings')"><i class="fas fa-sliders-h"></i> Settings</button>
+</div>
+
+<!-- USERS TAB (with ban/delete) -->
+<div id="admin-users-tab" class="admin-section"><h3><i class="fas fa-user-shield"></i> Registered Users (Email & Balance) - Ban/Delete</h3><div id="adminUsersList"></div></div>
+
+<!-- PAYMENTS TAB -->
+<div id="admin-payments-tab" class="admin-section hidden"><h3>Pending Payment Requests</h3><div id="pendingPaymentsList"></div><h3 style="margin-top:30px;">Approved History</h3><div id="approvedPaymentsList"></div></div>
+
+<!-- PANELS TAB -->
+<div id="admin-panels-tab" class="admin-section hidden"><h3>Manage Panels</h3><button class="btn btn-primary btn-sm" id="btn-add-panel">+ New Panel</button><div id="adminPanelsList" style="margin-top:15px;"></div></div>
+
+<!-- PROMOS TAB -->
+<div id="admin-promos-tab" class="admin-section hidden"><h3>Promotion Banners</h3><button class="btn btn-primary btn-sm" id="btn-add-promo">+ Add Promo</button><div id="adminPromosList"></div></div>
+
+<!-- COUPONS TAB (Promo codes) -->
+<div id="admin-coupons-tab" class="admin-section hidden"><h3><i class="fas fa-percent"></i> Discount Coupons</h3><button class="btn btn-primary btn-sm" id="btn-add-coupon">+ Create Coupon</button><div id="adminCouponsList"></div></div>
+
+<!-- ALL USERS PURCHASES HISTORY (admin can delete any key) -->
+<div id="admin-history-all-tab" class="admin-section hidden"><h3><i class="fas fa-trash-alt"></i> All Users Purchases (Delete any key)</h3><div id="allPurchasesList"></div></div>
+
+<!-- SETTINGS TAB -->
+<div id="admin-settings-tab" class="admin-section hidden"><h3>Payment & Branding</h3><div class="input-group"><input id="admin-upi" placeholder="UPI ID"/></div><div class="input-group"><input id="admin-qr" placeholder="QR Image URL"/></div><button class="btn btn-primary" id="updatePaymentSettings">Update Payment</button><div class="input-group" style="margin-top:20px;"><input id="admin-wa" placeholder="WhatsApp Link"/><input id="admin-tg" placeholder="Telegram Link"/></div><button class="btn btn-primary" id="updateSupportLinks">Save Support</button><div class="input-group"><input id="admin-siteName" placeholder="Site Name"/><input id="admin-logoUrl" placeholder="Logo URL"/></div><button class="btn btn-primary" id="updateBranding">Update Branding</button></div>
+</div>
+<a class="telegram-btn" href="#" id="global-telegram-btn" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+</div>
+
+<!-- MODALS for panel/promo/coupon -->
+<div id="modal-panel" class="modal-overlay hidden"><div class="modal"><h3 id="panelModalTitle">Panel Editor</h3><input id="panelName" placeholder="Name" class="input-group"/><textarea id="panelDesc" placeholder="Features (one per line)" rows="3"></textarea><input id="panelYoutube" placeholder="YouTube ID/URL"/><input id="panelLink" placeholder="Access Link"/><input id="panelFeedback" placeholder="Feedback Link"/><select id="panelStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select><textarea id="panelPlans" placeholder='JSON: {"1day":{"label":"1 Day","price":99}}' rows="4"></textarea><div style="display:flex; gap:10px; margin-top:15px;"><button class="btn btn-primary" id="savePanelBtn">Save</button><button class="btn" onclick="closeModal('modal-panel')">Cancel</button></div></div></div>
+<div id="modal-promo" class="modal-overlay hidden"><div class="modal"><h3>Promotion</h3><input id="promoTitle" placeholder="Title"/><input id="promoImage" placeholder="Image URL"/><input id="promoLinkUrl" placeholder="Link"/><select id="promoActive"><option value="true">Active</option><option value="false">Inactive</option></select><button class="btn btn-primary" id="savePromoBtn">Save</button></div></div>
+<div id="modal-coupon" class="modal-overlay hidden"><div class="modal"><h3>Coupon Code</h3><input id="couponCode" placeholder="Code (e.g., SAVE20)"/><input id="couponDiscount" placeholder="Discount %" type="number"/><input id="couponMaxUse" placeholder="Max uses (0=unlimited)" value="0"/><select id="couponStatus"><option value="true">Active</option><option value="false">Inactive</option></select><button class="btn btn-primary" id="saveCouponBtn">Save</button></div></div>
+<div id="checkoutModal" class="modal-overlay hidden"><div class="modal"><h3>Checkout</h3><p><strong>Item:</strong> <span id="chk-panel-name"></span></p><p><strong>Plan:</strong> <span id="chk-plan-label"></span></p><p>Price: ₹<span id="chk-orig-price"></span> → ₹<span id="chk-final-price"></span></p><div style="display:flex; gap:5px;"><input id="chk-coupon-input" placeholder="Coupon code"><button class="btn-sm" onclick="applyCouponUI()">Apply</button></div><div style="display:flex; gap:12px; margin-top:20px;"><button class="btn" onclick="closeModal('checkoutModal')">Cancel</button><button class="btn btn-primary" onclick="executePurchase()">Pay Now</button></div></div></div>
+<div id="successModal" class="modal-overlay hidden"><div class="modal"><i class="fas fa-check-circle" style="font-size:50px;color:var(--success);"></i><h3>Purchase Successful!</h3><div style="background:#000; padding:15px; border-radius:12px;"><span id="modal-key-display"></span></div><button class="btn btn-primary" id="modal-btn-access">Access Tool</button><button class="btn" onclick="closeModal('successModal')">Close</button></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getDatabase, ref, set, get, onValue, push, runTransaction, serverTimestamp, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+const config = { apiKey: "AIzaSyCRQbhJRDudZyXcdYZfhKK955aiw8Jl1M0", authDomain: "reseller-1340e.firebaseapp.com", databaseURL: "https://reseller-1340e-default-rtdb.firebaseio.com", projectId: "reseller-1340e", storageBucket: "reseller-1340e.firebasestorage.app", messagingSenderId: "871503796347", appId: "1:871503796347:web:79d84ac641886e5803aade" };
+const app = initializeApp(config); const auth = getAuth(app); const db = getDatabase(app);
+const ADMIN_EMAIL = "roysurjo9911@gmail.com";
+let currentUser = null, isAdmin = false, userBalance = 0;
+window.showToast = (msg, type='success') => { let t=document.createElement('div'); t.className=`toast ${type}`; t.innerHTML=`<i class="fas ${type==='error'?'fa-exclamation-circle':'fa-check-circle'}"></i> ${msg}`; document.getElementById('toast-container').appendChild(t); setTimeout(()=>t.remove(),3000); };
+window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
+window.openModal = (id) => document.getElementById(id).classList.remove('hidden');
+// Auth UI
+document.getElementById('btn-signup').onclick = async()=>{ let email=document.getElementById('signup-email').value, pass=document.getElementById('signup-pass').value; if(pass.length<6) return showToast('Min 6 chars','error'); try{ await createUserWithEmailAndPassword(auth,email,pass); await set(ref(db,`users/${auth.currentUser.uid}`),{email,balance:0,createdAt:serverTimestamp(),banned:false}); showToast('Account created'); }catch(e){showToast(e.message,'error')} };
+document.getElementById('btn-login').onclick = async()=>{ let email=document.getElementById('login-email').value, pass=document.getElementById('login-pass').value; try{ await signInWithEmailAndPassword(auth,email,pass); }catch(e){showToast('Invalid credentials','error');} };
+document.getElementById('btn-logout').onclick = async()=>{ await signOut(auth); };
+document.getElementById('go-to-signup').onclick = ()=>{document.getElementById('login-box').classList.add('hidden'); document.getElementById('signup-box').classList.remove('hidden');};
+document.getElementById('go-to-login').onclick = ()=>{document.getElementById('signup-box').classList.add('hidden'); document.getElementById('login-box').classList.remove('hidden');};
+onAuthStateChanged(auth, async (user) => { 
+    if(user){ 
+        const snap = await get(ref(db,`users/${user.uid}`));
+        if(snap.exists() && snap.val().banned===true){ await signOut(auth); showToast('Account banned','error'); return; }
+        currentUser=user; isAdmin=(user.email===ADMIN_EMAIL);
+        document.getElementById('auth-screen').classList.add('hidden'); document.getElementById('main-app').style.display='block';
+        if(isAdmin) document.getElementById('admin-menu-item').classList.remove('hidden');
+        initUserData(); fetchPaymentSettings(); fetchPanels(); loadPromosUI(); fetchSupportLinks(); navigate('home');
+    } else { 
+        document.getElementById('main-app').style.display='none'; document.getElementById('auth-screen').classList.remove('hidden');
+    }
+});
+function initUserData(){ onValue(ref(db,`users/${currentUser.uid}`),(snap)=>{ if(snap.exists()){ let d=snap.val(); userBalance=d.balance||0; document.getElementById('nav-balance').innerText=userBalance.toFixed(2); document.getElementById('prof-bal').innerText=userBalance.toFixed(2); document.getElementById('prof-email').innerText=d.email; if(d.createdAt) document.getElementById('prof-date').innerText=new Date(d.createdAt).toLocaleDateString(); } }); }
+function fetchPaymentSettings(){ onValue(ref(db,'settings/payment'),(snap)=>{ let p=snap.val()||{}; document.getElementById('display-upi').innerText=p.upiId||'NOT SET'; let qrDiv=document.getElementById('qr-container'); if(p.qrImage) qrDiv.innerHTML=`<img src="${p.qrImage}" style="width:100%;height:100%;object-fit:cover;">`; }); }
+function fetchSupportLinks(){ onValue(ref(db,'support_links'),(snap)=>{ let s=snap.val()||{}; document.getElementById('auth-wa-link').href=s.whatsapp||'#'; document.getElementById('auth-tg-link').href=s.telegram_login||'#'; document.getElementById('global-telegram-btn').href=s.telegram_dashboard||'#'; }); }
+function loadPromosUI(){ onValue(ref(db,'promotions'),(snap)=>{ let container=document.getElementById('promo-container'); let promos=[]; snap.forEach(c=>{ if(c.val().status===true || c.val().status==='true') promos.push(c.val()); }); if(!promos.length) container.innerHTML=''; else container.innerHTML=promos.map(p=>`<div class="glass" style="flex:0 0 240px; border-radius:16px; overflow:hidden; cursor:pointer;" onclick="window.open('${p.link||'#'}','_blank')"><img src="${p.image||''}" style="width:100%;height:110px;object-fit:cover;"><div style="padding:10px;">${p.title}</div></div>`).join(''); }); }
+function fetchPanels(){ onValue(ref(db,'panels'),(snap)=>{ renderPanels(snap.val()); }); }
+function renderPanels(panels){ let container=document.getElementById('panels-container'); if(!panels) container.innerHTML='<div class="glass" style="padding:40px;text-align:center;">No panels</div>'; else{ container.innerHTML=''; Object.entries(panels).forEach(([id,p])=>{ if(p.status!=='active') return; let plansHtml='<select class="plan-select" id="plan-'+id+'" style="width:100%; padding:10px; margin:10px 0;">'; if(p.plans){ Object.entries(p.plans).forEach(([key,plan])=>{ plansHtml+=`<option value='${JSON.stringify({key,label:plan.label,price:plan.price})}'>${plan.label} - ₹${plan.price}</option>`; }); } plansHtml+='</select>'; let features=(p.description||'').split(/\n|-/).filter(f=>f.trim()).map(f=>`<span class="feature-chip">⚡ ${f.trim()}</span>`).join(''); let ytid=(p.youtube||'').match(/(?:youtu\.be\/|v\/|embed\/|watch\?v=)([^#&?]{11})/); let videoHtml=ytid?`<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/${ytid[1]}" frameborder="0"></iframe></div>`:'<div class="video-wrapper"><div style="padding:40px;text-align:center;">No preview</div></div>';
+        container.innerHTML+=`<div class="panel-card">${videoHtml}<div style="padding:20px;"><h3>${p.name}</h3><div style="margin:10px 0;">${features}</div>${plansHtml}<button class="btn btn-primary" style="width:100%" onclick='purchaseHandler("${id}", "${p.name.replace(/'/g,"\\'")}", "${p.link||''}")'>Purchase Key</button></div></div>`;
+    }); } }
+window.purchaseHandler = (pid,name,link)=>{ let sel=document.getElementById(`plan-${pid}`); if(!sel) return; let plan=JSON.parse(sel.value); window.currentCheckout={panelId:pid,panelName:name,link,planKey:plan.key,label:plan.label,originalPrice:plan.price,finalPrice:plan.price}; document.getElementById('chk-panel-name').innerText=name; document.getElementById('chk-plan-label').innerText=plan.label; document.getElementById('chk-orig-price').innerText=plan.price; document.getElementById('chk-final-price').innerText=plan.price; openModal('checkoutModal'); };
+window.applyCouponUI = async()=>{ let code=document.getElementById('chk-coupon-input').value.trim().toUpperCase(); let snap=await get(ref(db,'coupons')); let coupons=snap.val()||{}; let found=Object.values(coupons).find(c=>c.code===code && c.status===true); if(!found) return showToast('Invalid coupon','error'); if(found.maxUse>0 && found.used>=found.maxUse) return showToast('Coupon expired','error'); let final=window.currentCheckout.originalPrice*(1-found.discount/100); window.currentCheckout.finalPrice=final; window.currentCheckout.appliedCoupon={id:Object.keys(coupons).find(k=>coupons[k].code===code),...found}; document.getElementById('chk-final-price').innerText=final.toFixed(2); showToast(`${found.discount}% off applied`); };
+window.executePurchase = async()=>{ let co=window.currentCheckout; if(userBalance<co.finalPrice) return showToast('Insufficient balance','error'); let balRef=ref(db,`users/${currentUser.uid}/balance`); try{ let res=await runTransaction(balRef,(cur)=>{ if(cur>=co.finalPrice) return cur-co.finalPrice; return undefined; }); if(res.committed){ let key=Math.random().toString(36).slice(2,12).toUpperCase(); await push(ref(db,`purchases/${currentUser.uid}`),{panelId:co.panelId,panelName:co.panelName,plan:co.planKey,label:co.label,price:co.finalPrice,key:key,link:co.link,date:new Date().toISOString()}); if(co.appliedCoupon) await runTransaction(ref(db,`coupons/${co.appliedCoupon.id}`),(c)=>c?{...c,used:(c.used||0)+1}:c); closeModal('checkoutModal'); document.getElementById('modal-key-display').innerText=key; document.getElementById('modal-btn-access').onclick=()=>window.open(co.link||'#','_blank'); openModal('successModal'); } else showToast('Transaction failed','error'); }catch(e){showToast('Error','error');} };
+document.getElementById('btn-submit-payment').onclick = async()=>{ let amt=parseFloat(document.getElementById('add-amount').value), utr=document.getElementById('add-utr').value, phone=document.getElementById('add-phone').value; if(!amt||!utr||!phone) return showToast('All fields required','error'); await push(ref(db,'payments'),{uid:currentUser.uid,email:currentUser.email,amount:amt,utr,phone,status:'pending',timestamp:serverTimestamp()}); showToast('Payment request sent to admin'); document.getElementById('add-amount').value=''; document.getElementById('add-utr').value=''; document.getElementById('add-phone').value=''; };
+async function loadUserHistory(){ let snap=await get(ref(db,`purchases/${currentUser.uid}`)); let container=document.getElementById('history-container'); if(!snap.exists()) container.innerHTML='<div class="glass" style="padding:40px;text-align:center;">No keys purchased</div>'; else{ let html=''; snap.forEach(c=>{ let p=c.val(); html+=`<div class="glass" style="padding:20px; margin-bottom:15px;"><b>${p.panelName}</b> - ${p.label}<br>₹${p.price}<div class="key-box" style="background:#000; padding:12px; border-radius:12px; margin:10px 0; display:flex; justify-content:space-between;"><span>${p.key}</span><button class="btn-sm" onclick="navigator.clipboard.writeText('${p.key}')">Copy</button></div><button class="btn-sm" onclick="window.open('${p.link||'#'}','_blank')">Access Tool</button></div>`; }); container.innerHTML=html; } }
+function loadProfileStats(){ get(ref(db,`purchases/${currentUser.uid}`)).then(snap=>{ let count=0,spent=0; snap.forEach(c=>{ count++; spent+=c.val().price||0; }); document.getElementById('prof-purchases').innerText=count; document.getElementById('prof-spent').innerText=spent.toFixed(2); }); }
+// ---------- ADMIN ENHANCEMENTS ----------
+window.navigate = (page) => { document.querySelectorAll('.page-content').forEach(p=>p.classList.add('hidden')); document.getElementById(`page-${page}`).classList.remove('hidden'); document.getElementById('dropdown-menu')?.classList.remove('active'); if(page==='admin' && isAdmin){ loadAllAdminData(); showAdminTab('users'); } if(page==='history') loadUserHistory(); if(page==='profile') loadProfileStats(); };
+window.showAdminTab = (tab)=>{ document.querySelectorAll('[id$="-tab"]').forEach(el=>el.classList.add('hidden')); document.getElementById(`admin-${tab}-tab`).classList.remove('hidden'); if(tab==='payments') loadPendingPayments(); if(tab==='users') loadUsersList(); if(tab==='history-all') loadAllPurchases(); if(tab==='panels') loadPanelsAdmin(); if(tab==='promos') loadPromosAdmin(); if(tab==='coupons') loadCouponsAdmin(); if(tab==='settings') loadSettingsData(); };
+async function loadUsersList(){ let snap=await get(ref(db,'users')); let users=snap.val()||{}; let html=''; for(let [uid,data] of Object.entries(users)){ html+=`<div class="admin-card"><div><strong>${data.email}</strong><br>Balance: ₹${(data.balance||0).toFixed(2)}<br>Status: ${data.banned?'🚫 Banned':'✅ Active'}</div><div><div style="display:flex; gap:8px;"><input type="number" id="amt-${uid}" placeholder="Amount" style="width:100px;"><button class="btn-sm" onclick="adjustBalance('${uid}', ${(data.balance||0)})">Add</button><button class="btn-sm btn-danger" onclick="banUser('${uid}','${data.email}')">${data.banned?'Unban':'Ban'}</button><button class="btn-sm btn-danger" onclick="deleteUserAccount('${uid}')">Delete</button></div></div></div>`; } document.getElementById('adminUsersList').innerHTML=html||'<p>No users</p>'; }
+window.adjustBalance = async(uid,cur)=>{ let val=parseFloat(document.getElementById(`amt-${uid}`).value); if(isNaN(val)) return; let newBal=cur+val; if(newBal<0) newBal=0; await set(ref(db,`users/${uid}/balance`),newBal); showToast(`Balance updated to ₹${newBal}`); loadUsersList(); };
+window.banUser = async(uid,email)=>{ let userSnap=await get(ref(db,`users/${uid}`)); let banned=userSnap.val()?.banned||false; await set(ref(db,`users/${uid}/banned`),!banned); showToast(`${email} ${!banned?'banned':'unbanned'}`); loadUsersList(); };
+window.deleteUserAccount = async(uid)=>{ if(confirm('Permanently delete user and all data?')){ await remove(ref(db,`users/${uid}`)); await remove(ref(db,`purchases/${uid}`)); showToast('User data wiped'); loadUsersList(); } };
+function loadPendingPayments(){ onValue(ref(db,'payments'),(snap)=>{ let payments=snap.val()||{}; let pending=[]; let approved=[]; Object.entries(payments).forEach(([id,pay])=>{ if(pay.status==='pending') pending.push({id,...pay}); else approved.push({id,...pay}); }); document.getElementById('pendingPaymentsList').innerHTML=pending.map(p=>`<div class="admin-card"><div><b>${p.email}</b> | ₹${p.amount}<br>UTR: ${p.utr}</div><div><button class="btn-sm" onclick="approvePayment('${p.id}','${p.uid}',${p.amount})">Approve</button><button class="btn-sm btn-danger" onclick="rejectPayment('${p.id}')">Reject</button></div></div>`).join('')||'<p>No pending</p>'; document.getElementById('approvedPaymentsList').innerHTML=approved.map(p=>`<div class="admin-card">${p.email} - ₹${p.amount} (Approved)</div>`).join('')||'<p>None</p>'; let cnt=pending.length; let badge=document.getElementById('pendingCountBadge'); if(cnt>0){ badge.classList.remove('hidden'); badge.innerText=cnt; document.getElementById('pendingBadge').classList.remove('hidden'); document.getElementById('pendingBadge').innerText=cnt; } else { badge.classList.add('hidden'); document.getElementById('pendingBadge').classList.add('hidden'); } }); }
+window.approvePayment=async(id,uid,amount)=>{ await runTransaction(ref(db,`users/${uid}/balance`),(bal)=>(bal||0)+amount); await update(ref(db,`payments/${id}`),{status:'approved'}); showToast(`₹${amount} added`); };
+window.rejectPayment=async(id)=>{ await update(ref(db,`payments/${id}`),{status:'rejected'}); };
+async function loadPanelsAdmin(){ let snap=await get(ref(db,'panels')); let panels=snap.val()||{}; let html=''; for(let [id,p] of Object.entries(panels)){ html+=`<div class="admin-card"><div><b>${p.name}</b> (${p.status})</div><div><button class="btn-sm" onclick="editPanel('${id}')">Edit</button><button class="btn-sm btn-danger" onclick="deletePanel('${id}')">Delete</button></div></div>`; } document.getElementById('adminPanelsList').innerHTML=html; }
+window.editPanel=async(id)=>{ let snap=await get(ref(db,`panels/${id}`)); let p=snap.val(); document.getElementById('panelModalTitle').innerText='Edit Panel'; document.getElementById('panelName').value=p.name; document.getElementById('panelDesc').value=p.description||''; document.getElementById('panelYoutube').value=p.youtube||''; document.getElementById('panelLink').value=p.link||''; document.getElementById('panelFeedback').value=p.feedback||''; document.getElementById('panelStatus').value=p.status; document.getElementById('panelPlans').value=JSON.stringify(p.plans||{},null,2); window.currentPanelId=id; openModal('modal-panel'); };
+window.deletePanel=async(id)=>{ if(confirm('Delete panel?')){ await remove(ref(db,`panels/${id}`)); loadPanelsAdmin(); } };
+document.getElementById('btn-add-panel').onclick=()=>{ window.currentPanelId=null; document.getElementById('panelName').value=''; document.getElementById('panelPlans').value='{"basic":{"label":"Basic","price":199}}'; openModal('modal-panel'); };
+document.getElementById('savePanelBtn').onclick=async()=>{ let data={ name:document.getElementById('panelName').value, description:document.getElementById('panelDesc').value, youtube:document.getElementById('panelYoutube').value, link:document.getElementById('panelLink').value, feedback:document.getElementById('panelFeedback').value, status:document.getElementById('panelStatus').value, plans:JSON.parse(document.getElementById('panelPlans').value) }; if(window.currentPanelId) await set(ref(db,`panels/${window.currentPanelId}`),data); else await push(ref(db,'panels'),data); closeModal('modal-panel'); loadPanelsAdmin(); showToast('Panel saved'); };
+async function loadPromosAdmin(){ let snap=await get(ref(db,'promotions')); let promos=snap.val()||{}; let html=''; for(let [id,p] of Object.entries(promos)){ html+=`<div class="admin-card"><div>${p.title}</div><div><button class="btn-sm" onclick="editPromo('${id}')">Edit</button><button class="btn-sm btn-danger" onclick="deletePromo('${id}')">Delete</button></div></div>`; } document.getElementById('adminPromosList').innerHTML=html; }
+window.editPromo=async(id)=>{ let snap=await get(ref(db,`promotions/${id}`)); let p=snap.val(); document.getElementById('promoTitle').value=p.title; document.getElementById('promoImage').value=p.image||''; document.getElementById('promoLinkUrl').value=p.link||''; document.getElementById('promoActive').value=p.status?'true':'false'; window.currentPromoId=id; openModal('modal-promo'); };
+window.deletePromo=async(id)=>{ await remove(ref(db,`promotions/${id}`)); loadPromosAdmin(); };
+document.getElementById('btn-add-promo').onclick=()=>{ window.currentPromoId=null; openModal('modal-promo'); };
+document.getElementById('savePromoBtn').onclick=async()=>{ let promo={ title:document.getElementById('promoTitle').value, image:document.getElementById('promoImage').value, link:document.getElementById('promoLinkUrl').value, status:document.getElementById('promoActive').value==='true' }; if(window.currentPromoId) await set(ref(db,`promotions/${window.currentPromoId}`),promo); else await push(ref(db,'promotions'),promo); closeModal('modal-promo'); loadPromosAdmin(); showToast('Promo saved'); };
+async function loadCouponsAdmin(){ let snap=await get(ref(db,'coupons')); let coupons=snap.val()||{}; let html=''; for(let [id,c] of Object.entries(coupons)){ html+=`<div class="admin-card"><div><b>${c.code}</b> - ${c.discount}% off (used:${c.used||0}/${c.maxUse||'∞'})</div><div><button class="btn-sm" onclick="editCoupon('${id}')">Edit</button><button class="btn-sm btn-danger" onclick="deleteCoupon('${id}')">Delete</button></div></div>`; } document.getElementById('adminCouponsList').innerHTML=html; }
+window.editCoupon=async(id)=>{ let snap=await get(ref(db,`coupons/${id}`)); let c=snap.val(); document.getElementById('couponCode').value=c.code; document.getElementById('couponDiscount').value=c.discount; document.getElementById('couponMaxUse').value=c.maxUse||0; document.getElementById('couponStatus').value=c.status?'true':'false'; window.currentCouponId=id; openModal('modal-coupon'); };
+window.deleteCoupon=async(id)=>{ await remove(ref(db,`coupons/${id}`)); loadCouponsAdmin(); };
+document.getElementById('btn-add-coupon').onclick=()=>{ window.currentCouponId=null; document.getElementById('couponCode').value=''; openModal('modal-coupon'); };
+document.getElementById('saveCouponBtn').onclick=async()=>{ let coup={ code:document.getElementById('couponCode').value.toUpperCase(), discount:parseFloat(document.getElementById('couponDiscount').value), maxUse:parseInt(document.getElementById('couponMaxUse').value), used:0, status:document.getElementById('couponStatus').value==='true' }; if(window.currentCouponId) await set(ref(db,`coupons/${window.currentCouponId}`),coup); else await push(ref(db,'coupons'),coup); closeModal('modal-coupon'); loadCouponsAdmin(); showToast('Coupon saved'); };
+async function loadAllPurchases(){ let usersSnap=await get(ref(db,'users')); let users=usersSnap.val()||{}; let allHtml=''; for(let uid of Object.keys(users)){ let purchasesSnap=await get(ref(db,`purchases/${uid}`)); if(purchasesSnap.exists()){ purchasesSnap.forEach(pChild=>{ let p=pChild.val(); allHtml+=`<div class="admin-card"><div><b>${users[uid].email}</b> | ${p.panelName} | ₹${p.price}<br>Key: ${p.key}</div><div><button class="btn-sm btn-danger" onclick="deletePurchaseKey('${uid}','${pChild.key}')">Delete Key</button></div></div>`; }); } } document.getElementById('allPurchasesList').innerHTML=allHtml||'<p>No purchases found</p>'; }
+window.deletePurchaseKey=async(uid,keyId)=>{ if(confirm('Delete this purchase key?')){ await remove(ref(db,`purchases/${uid}/${keyId}`)); showToast('Key deleted'); loadAllPurchases(); } };
+async function loadSettingsData(){ let pay=(await get(ref(db,'settings/payment'))).val()||{}; document.getElementById('admin-upi').value=pay.upiId||''; document.getElementById('admin-qr').value=pay.qrImage||''; let support=(await get(ref(db,'support_links'))).val()||{}; document.getElementById('admin-wa').value=support.whatsapp||''; document.getElementById('admin-tg').value=support.telegram_login||''; let brand=(await get(ref(db,'settings/branding'))).val()||{}; document.getElementById('admin-siteName').value=brand.name||''; document.getElementById('admin-logoUrl').value=brand.logo||''; }
+document.getElementById('updatePaymentSettings').onclick=async()=>{ await set(ref(db,'settings/payment'),{ upiId:document.getElementById('admin-upi').value, qrImage:document.getElementById('admin-qr').value }); showToast('Payment updated'); };
+document.getElementById('updateSupportLinks').onclick=async()=>{ await set(ref(db,'support_links'),{ whatsapp:document.getElementById('admin-wa').value, telegram_login:document.getElementById('admin-tg').value, telegram_dashboard:document.getElementById('admin-tg').value }); showToast('Support updated'); };
+document.getElementById('updateBranding').onclick=async()=>{ await set(ref(db,'settings/branding'),{ name:document.getElementById('admin-siteName').value, logo:document.getElementById('admin-logoUrl').value }); document.getElementById('site-name').innerText=document.getElementById('admin-siteName').value||'FF.PANEL'; showToast('Branding updated'); };
+document.getElementById('menu-toggle').onclick=()=>document.getElementById('dropdown-menu').classList.toggle('active');
+async function loadAllAdminData(){ await loadUsersList(); loadPendingPayments(); await loadPanelsAdmin(); await loadPromosAdmin(); await loadCouponsAdmin(); await loadSettingsData(); }
+</script>
+</body>
+</html>
